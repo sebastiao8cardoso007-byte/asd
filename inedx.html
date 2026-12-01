@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviso</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f4f4f4;
+      text-align: center;
+    }
+    .caixa {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="caixa">
+    <h1>
+LiquidCrystal lcd(12, 6, 8, 5, 4, 3, 2);   // cria o LCD: RS, RW, E, D4, D5, D6, D7 (ordem da fiação)
+
+const int pinoTrig = 9;                    // TRIG do ultrassônico está no pino 9
+const int pinoEcho = 10;                   // ECHO do ultrassônico está no pino 10
+const int led1 = 11;                       // LED está no pino 11
+const int botao1 = 7;                      // botão está no pino 7
+
+void setup()                               // roda uma vez, quando o Arduino liga
+{
+  pinMode(pinoTrig, OUTPUT);               // TRIG envia o pulso, então é saída
+  pinMode(pinoEcho, INPUT);                // ECHO recebe o eco, então é entrada
+  pinMode(led1, OUTPUT);                   // LED recebe ordem de acender, então é saída
+  pinMode(botao1, INPUT_PULLUP);           // botão é entrada com resistor interno (solto = HIGH, apertado = LOW)
+  lcd.begin(16, 2);                        // inicia o LCD com 16 colunas e 2 linhas
+}
+
+void loop()                                // roda repetidamente, sem parar
+{
+  int sensor = analogRead(A0);             // lê o LDR no pino A0 (valor de 0 a 1023)
+
+  digitalWrite(pinoTrig, HIGH);            // sobe o TRIG (início do pulso de disparo)
+  digitalWrite(pinoTrig, LOW);             // desce o TRIG (fecha o pulso)
+  digitalWrite(pinoTrig, HIGH);            // sobe de novo (como no modelo do professor)
+  long tempo = pulseIn(pinoEcho, HIGH);    // mede quanto tempo o ECHO ficou em HIGH (em microssegundos)
+  int distancia = (tempo * 0.034) / 2;     // converte tempo em cm: 0,034 cm/µs é a velocidade do som; /2 porque o som vai e volta
+
+  if (distancia < 50 && sensor < 10 && digitalRead(botao1) == LOW) {   // se está perto (<50 cm) E escuro (LDR<10) E botão apertado (LOW)
+    digitalWrite(led1, HIGH);              // acende o LED
+  } else {                                 // se qualquer uma das condições falhar
+    digitalWrite(led1, LOW);               // apaga o LED
+  }
+
+  lcd.clear();                             // apaga tudo que estava escrito no LCD
+  lcd.print("Dist: ");                     // escreve o texto na linha 0 (posição inicial)
+  lcd.print(distancia);                    // escreve o valor da distância logo depois
+  lcd.setCursor(0, 1);                     // move o cursor para coluna 0, linha 1 (segunda linha)
+  lcd.print("LDR: ");                      // escreve o texto na segunda linha
+  lcd.print(sensor);                       // escreve o valor do LDR logo depois
+
+  delay(500);                              // espera meio segundo antes de repetir (evita o LCD piscar demais)
+}</h1>
+   
+  </div>
+</body>
+</html>
