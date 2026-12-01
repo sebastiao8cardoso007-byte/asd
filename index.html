@@ -3,29 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aviso</title>
+  <title>Código</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      margin: 0;
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    pre {
       background: #f4f4f4;
-      text-align: center;
-    }
-    .caixa {
-      background: #fff;
-      padding: 30px 40px;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      text-align: left;
+      overflow-x: auto;
     }
   </style>
 </head>
 <body>
-  <div class="caixa">
-    <h1>
+<h2>Código do Arduino</h2>
+<pre>
 LiquidCrystal lcd(12, 6, 8, 5, 4, 3, 2);   // cria o LCD: RS, RW, E, D4, D5, D6, D7 (ordem da fiação)
 
 const int pinoTrig = 9;                    // TRIG do ultrassônico está no pino 9
@@ -52,7 +45,7 @@ void loop()                                // roda repetidamente, sem parar
   long tempo = pulseIn(pinoEcho, HIGH);    // mede quanto tempo o ECHO ficou em HIGH (em microssegundos)
   int distancia = (tempo * 0.034) / 2;     // converte tempo em cm: 0,034 cm/µs é a velocidade do som; /2 porque o som vai e volta
 
-  if (distancia < 50 && sensor < 10 && digitalRead(botao1) == LOW) {   // se está perto (<50 cm) E escuro (LDR<10) E botão apertado (LOW)
+  if (distancia &lt; 50 &amp;&amp; sensor &lt; 10 &amp;&amp; digitalRead(botao1) == LOW) {   // se está perto (&lt;50 cm) E escuro (LDR&lt;10) E botão apertado (LOW)
     digitalWrite(led1, HIGH);              // acende o LED
   } else {                                 // se qualquer uma das condições falhar
     digitalWrite(led1, LOW);               // apaga o LED
@@ -66,8 +59,7 @@ void loop()                                // roda repetidamente, sem parar
   lcd.print(sensor);                       // escreve o valor do LDR logo depois
 
   delay(500);                              // espera meio segundo antes de repetir (evita o LCD piscar demais)
-}</h1>
-   
-  </div>
+}
+</pre>
 </body>
 </html>
