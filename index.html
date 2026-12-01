@@ -17,6 +17,7 @@
   </style>
 </head>
 <body>
+
 <h2>Código do Arduino</h2>
 <pre>
 LiquidCrystal lcd(12, 6, 8, 5, 4, 3, 2);   // cria o LCD: RS, RW, E, D4, D5, D6, D7 (ordem da fiação)
@@ -61,5 +62,82 @@ void loop()                                // roda repetidamente, sem parar
   delay(500);                              // espera meio segundo antes de repetir (evita o LCD piscar demais)
 }
 </pre>
+
+<h2>Colinha: LED (saída digital)</h2>
+<pre>
+pinMode(13, OUTPUT);        // setup
+digitalWrite(13, HIGH);     // loop: acende
+digitalWrite(13, LOW);      // loop: apaga
+</pre>
+
+<h2>Colinha: botão (entrada com pull-up)</h2>
+<pre>
+pinMode(7, INPUT_PULLUP);         // setup (sem resistor, ligado ao GND)
+if (digitalRead(7) == LOW) { }    // loop: apertado
+if (digitalRead(7) == HIGH) { }   // loop: solto
+</pre>
+
+<h2>Colinha: LCD</h2>
+<pre>
+#include &lt;LiquidCrystal.h&gt;                 // 1. no topo do arquivo
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);     // 2. RS, E, D4, D5, D6, D7 (ordem da fiação)
+// com RW ligado a um pino: (RS, RW, E, D4, D5, D6, D7)
+
+lcd.begin(16, 2);          // setup: colunas, linhas
+
+lcd.clear();               // loop: apaga a tela
+lcd.setCursor(0, 0);       // coluna 0, linha 0
+lcd.print("Texto");        // escreve texto
+lcd.print(valor);          // escreve uma variável
+lcd.setCursor(0, 1);       // vai para a segunda linha
+lcd.noDisplay();           // desliga o display
+lcd.display();             // liga o display
+</pre>
+
+<h2>Colinha: sensor ultrassônico</h2>
+<pre>
+pinMode(9, OUTPUT);        // setup: TRIG
+pinMode(10, INPUT);        // setup: ECHO
+
+digitalWrite(9, LOW);              // loop: pulso de disparo
+delayMicroseconds(2);
+digitalWrite(9, HIGH);
+delayMicroseconds(10);
+digitalWrite(9, LOW);
+
+long tempo = pulseIn(10, HIGH);        // tempo do eco (µs)
+float distancia = tempo * 0.034 / 2;   // distância em cm
+</pre>
+
+<h2>Colinha: LDR (sensor de luz)</h2>
+<pre>
+// setup: analógico não precisa de pinMode
+int luz = analogRead(A0);              // loop: valor de 0 a 1023
+
+int porcentagem = map(luz, 0, 1023, 0, 100);   // opcional: converte para %
+
+if (luz &lt; 10) { }                      // escuro (nessa montagem do modelo)
+</pre>
+
+<h2>Colinha: sensor de temperatura</h2>
+<pre>
+// setup: analógico não precisa de pinMode
+int leitura = analogRead(A1);                  // loop: lê o sensor
+float tensao = leitura * 5.0 / 1024.0;         // converte para volts
+float tempC = (tensao - 0.5) * 100.0;          // converte para °C
+</pre>
+
+<h2>Colinha: LDR + botão acendendo o LED</h2>
+<pre>
+int luz = analogRead(A0);                        // loop: lê o LDR
+
+if (luz &gt; 10 &amp;&amp; digitalRead(7) == LOW) {         // claro E botão apertado
+  digitalWrite(13, HIGH);                        // acende o LED
+}
+else {
+  digitalWrite(13, LOW);                         // senão, apaga
+}
+</pre>
+
 </body>
 </html>
